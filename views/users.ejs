@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Page Title</title>
+  </head>
+  <body>
+
+    <h2>Teljes felhasználó lista:</h2>
+    <% for(var i = 0; i < users.length; i++) { %>
+     <p>Név: <%= users[i].name %></p>
+     <p>Email: <%= users[i].email %></p>
+     <p>Életkor: <%= users[i].age %></p>
+    <% } %>
+        
+    <h2>Profilok email alpaján:</h2>
+    <ul>
+        <% users.forEach(function(user){ %> 
+        <li><a href="/sajatprofil/<%= user.email %>"><%= user.name %></a></li>
+        <% }); %>
+    </ul>
+
+  </body>
+</html>

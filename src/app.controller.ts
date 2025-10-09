@@ -1,4 +1,4 @@
-import { Controller, Get, Render } from '@nestjs/common';
+import { Controller, Get, Param, Render } from '@nestjs/common';
 import { AppService } from './app.service';
 import { User } from './user';
 
@@ -73,14 +73,28 @@ export class AppController {
   @Render('main')
   getVeletlen() {}
 
-  @Get('sajatprofil')
+  @Get('sajatprofil/:email')
   @Render('profil')
-  getSajatProfil() {
-    const user = users[0];
+  getSajatProfil(@Param('email') email: string) {
+    const user = users.find(u => u.email === email);
+    if (!user) {
+      throw new Error('Felhasználó nem található')
+    }
     return {
       name: user.name,
       email: user.email,
       age: user.eletkor,
     };
   }
+
+  @Get('users')
+  @Render('users')
+  getUsers(){
+    return {
+      users: users
+    }
+  }
+
+
+
 }
